@@ -40,16 +40,23 @@ button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-hi
 <body>
 
 <style>
-.stage{height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:16px}
-.note{display:none;width:300px}
-.note .k{font:var(--text-eyebrow);color:var(--nevada);margin:0}
-.note h1{font:var(--text-heading-1);margin:6px 0 10px}
-.note p,.note li{font:var(--text-body);margin:0 0 12px}
-.note ol{padding-left:20px;margin:0 0 16px}
-.note .s{font:var(--text-body-small-regular);color:var(--nevada)}
-@media (min-width:980px){.note{display:block}}
+.stage{height:100%;display:flex;align-items:center;justify-content:center;padding:16px}
 .fit{position:relative;flex:none}
-.device{position:absolute;left:0;top:0;width:399px;height:836px;padding:12px;border-radius:58px;background:var(--outer-space);transform-origin:0 0}
+.board{position:absolute;left:0;top:0;display:flex;gap:56px;height:836px;transform-origin:0 0}
+/* Presentation notes beside the phone (not product UI): type set 20% above the Atoms sizes */
+.note{display:none;flex-direction:column;width:360px}
+.note .k{font:700 13.8px/21.6px var(--font-sans);color:var(--nevada);margin:0}
+.note h1{font:800 28.8px/38.4px var(--font-sans);margin:7px 0 12px}
+.note p,.note li{font:400 18px/28.8px var(--font-sans);margin:0 0 14px}
+.note ol{padding-left:24px;margin:0 0 19px}
+.note .s{font:400 16.2px/24px var(--font-sans);color:var(--nevada)}
+.qr{margin-top:auto;display:flex;align-items:center;gap:20px}
+.qr .code{flex:none;width:156px;height:156px;padding:12px;background:var(--white);border-radius:16px}
+.qr .code svg{display:block;width:100%;height:100%}
+.qr .t{font:800 24px/32px var(--font-sans);margin:0}
+.qr p{margin:4px 0 0!important}
+@media (min-width:980px){.note{display:flex}}
+.device{position:relative;flex:none;width:399px;height:836px;padding:12px;border-radius:58px;background:var(--outer-space)}
 .phone{position:relative;width:375px;height:812px;border-radius:46px;overflow:hidden;background:var(--white);display:flex;flex-direction:column}
 .status{position:relative;flex:none;height:50px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 46px;font:700 15px/1 var(--font-sans)}
 .island{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;border-radius:var(--radius-pill);background:var(--outer-space)}
@@ -58,12 +65,15 @@ button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-hi
 @media (max-width:520px){
  .stage{display:block;padding:0}
  .fit{width:100%!important;height:100%!important}
+ .board{position:static;display:block;width:100%;height:100%;transform:none!important}
  .device{position:static;width:100%;height:100%;padding:0;border-radius:0;background:none;transform:none!important}
  .phone{width:100%;height:100vh;height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}
  .status,.home{display:none}
 }
 </style>
 <div class="stage">
+
+<div class="fit" id="fit"><div class="board" id="board">
 <aside class="note">
  <p class="k">PensionBee · Summary tab · working prototype</p>
  <h1>Pension Lifestyle Score</h1>
@@ -75,9 +85,12 @@ button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-hi
   <li><b>Tap “How we worked this out”</b> for the maths and assumptions.</li>
  </ol>
  <p class="s">Sample data, for illustration only. Open the link on a phone to use it full screen.</p>
+ <div class="qr">
+  <div class="code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for the live prototype"><path class="qrline" stroke="#343a40" d="M0 0.5h7m2 0h4m3 0h4m1 0h1m1 0h1m2 0h7m-33 1h1m5 0h1m5 0h1m2 0h1m1 0h1m2 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m6 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h5m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h4m5 0h1m2 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m-22 1h1m1 0h5m3 0h1m1 0h3m2 0h1m2 0h1m3 0h1m1 0h5m-31 1h4m1 0h1m1 0h2m1 0h2m1 0h1m4 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-32 1h1m4 0h1m1 0h1m1 0h6m1 0h2m1 0h3m1 0h3m1 0h1m1 0h2m-32 1h2m1 0h3m6 0h2m4 0h1m2 0h1m4 0h1m1 0h3m-30 1h3m1 0h2m1 0h5m1 0h4m4 0h1m1 0h1m2 0h3m-27 1h2m3 0h1m2 0h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h1m2 0h4m-33 1h1m2 0h1m1 0h2m1 0h4m1 0h5m2 0h3m1 0h3m1 0h4m-32 1h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m3 0h1m1 0h3m1 0h2m1 0h3m-30 1h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m4 0h1m2 0h1m1 0h2m3 0h1m-30 1h2m3 0h1m3 0h3m1 0h1m1 0h3m2 0h1m2 0h2m1 0h4m-33 1h1m2 0h2m1 0h1m8 0h2m4 0h1m2 0h5m1 0h2m-31 1h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h3m2 0h1m1 0h5m1 0h6m-32 1h1m3 0h4m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2m-33 1h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h6m2 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m1 0h2m1 0h3m1 0h1m2 0h1m5 0h1m1 0h3m2 0h2m4 0h1m-32 1h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h2m2 0h1m3 0h3m1 0h2m1 0h4m-31 1h1m1 0h1m2 0h2m3 0h1m1 0h3m1 0h2m1 0h2m1 0h8m2 0h1m-25 1h1m2 0h3m2 0h2m1 0h2m1 0h3m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h1m3 0h1m1 0h1m1 0h1m3 0h4m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m2 0h1m2 0h2m3 0h1m1 0h1m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m4 0h1m3 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m2 0h2m1 0h1m1 0h3m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m4 0h3m1 0h1m1 0h2m1 0h1m-30 1h1m5 0h1m2 0h2m3 0h2m2 0h1m1 0h3m2 0h2m1 0h3m-31 1h7m1 0h3m3 0h2m1 0h1m2 0h1m1 0h3m2 0h1m3 0h1"/></svg></div>
+  <div><p class="t">Scan me</p><p>Open the live prototype on your phone.</p></div>
+ </div>
 </aside>
-
-<div class="fit" id="fit"><div class="device" id="device"><div class="phone" id="phone">
+<div class="device" id="device"><div class="phone" id="phone">
  <div class="status" aria-hidden="true"><span>9:41</span><i class="island"></i>
   <svg width="70" height="12" viewBox="0 0 70 12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" width="3" height="12" rx="1"/><path d="M30.6 3.4a9.4 9.4 0 0 1 12.8 0l-1.4 1.4a7.4 7.4 0 0 0-10 0zM33.4 6.2a5.4 5.4 0 0 1 7.2 0l-1.4 1.4a3.4 3.4 0 0 0-4.4 0zM37 11.4l-2.1-2.1a3 3 0 0 1 4.2 0z"/><rect x="46.5" y=".5" width="20" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="48.5" y="2.5" width="16" height="7" rx="1.5"/><rect x="67.6" y="4" width="1.6" height="4" rx=".8" opacity=".45"/></svg>
  </div>
@@ -373,7 +386,8 @@ main{padding:0 var(--space-5) var(--space-6)}
   </div>
  </div>
  <p class="sr" id="live" aria-live="polite"></p>
-</div></div></div>
+</div></div>
+</div></div>
 </div>
 
 <script>
@@ -562,11 +576,11 @@ $('how').addEventListener('click',open);$('close').addEventListener('click',clos
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open')) close()});
 
 // Fit the phone mock-up to the window on desktop; full screen on phones
-const dev=$('device'),fit=$('fit'),mq=matchMedia('(max-width:520px)');
+const board=$('board'),fit=$('fit'),note=document.querySelector('.note'),mq=matchMedia('(max-width:520px)');
 function size(){
- if(mq.matches){dev.style.transform='';fit.style.width=fit.style.height='';return}
- const k=Math.min(1,(innerHeight-32)/836,(innerWidth-24)/399);
- dev.style.transform=`scale(${k})`;fit.style.width=399*k+'px';fit.style.height=836*k+'px';
+ if(mq.matches){board.style.transform='';fit.style.width=fit.style.height='';return}
+ const bw=getComputedStyle(note).display==='none'?399:399+56+360, k=Math.min(1,(innerHeight-32)/836,(innerWidth-32)/bw);
+ board.style.transform=`scale(${k})`;fit.style.width=bw*k+'px';fit.style.height=836*k+'px';
 }
 addEventListener('resize',size);size();
 render();
