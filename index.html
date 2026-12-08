@@ -26,7 +26,7 @@
 --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;
 --radius-md:8px;--radius-2xl:20px;--radius-3xl:24px;--radius-pill:999px;
 --font-sans:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
---text-display:800 31px/45px var(--font-sans);--text-heading-1:800 24px/32px var(--font-sans);--text-heading-2:800 20px/32px var(--font-sans);--text-heading-4:800 17px/25px var(--font-sans);--text-subhead:700 15px/24px var(--font-sans);--text-body:400 15px/24px var(--font-sans);--text-body-small:500 13.5px/21px var(--font-sans);--text-body-small-regular:400 13.5px/20px var(--font-sans);--text-label:700 13px/21px var(--font-sans);--text-eyebrow:700 11.5px/18px var(--font-sans);--text-nav-label:700 11px/16px var(--font-sans);--text-button-small:500 13.5px/21px var(--font-sans);--text-text-action:500 13.5px/20px var(--font-sans);--text-chip:500 14px/20px var(--font-sans);--text-inline-link:400 15px/24px var(--font-sans)}
+--text-display:800 31px/45px var(--font-sans);--text-heading-1:800 24px/32px var(--font-sans);--text-heading-2:800 20px/32px var(--font-sans);--text-heading-4:800 17px/25px var(--font-sans);--text-subhead:700 15px/24px var(--font-sans);--text-body:400 15px/24px var(--font-sans);--text-body-small:500 13.5px/21px var(--font-sans);--text-body-small-regular:400 13.5px/20px var(--font-sans);--text-label:700 13px/21px var(--font-sans);--text-eyebrow:700 11.5px/18px var(--font-sans);--text-nav-label:700 11px/16px var(--font-sans);--text-button-small:500 13.5px/21px var(--font-sans);--text-text-action:500 13.5px/20px var(--font-sans);--text-button:500 15.5px/24px var(--font-sans);--text-chip:500 14px/20px var(--font-sans);--text-inline-link:400 15px/24px var(--font-sans)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--athens-gray);color:var(--outer-space);font:var(--text-body);-webkit-font-smoothing:antialiased;overflow:hidden}
@@ -324,7 +324,11 @@ main{padding:0 var(--space-5) var(--space-6)}
 .panel .kv b{font:var(--text-label);text-align:right}
 .panel .kv small{display:block;font:var(--text-body-small)}
 .risk{font:var(--text-body-small)!important;margin-top:18px!important}
-.lk{display:block;font:var(--text-inline-link);color:var(--lochmara);text-decoration:underline;text-underline-offset:3px;margin-top:8px}
+.next{margin-top:22px;padding-top:18px;border-top:1px solid var(--athens-gray-95)}
+.next h3{font:var(--text-heading-4);margin:0 0 4px}
+.next p{font:var(--text-body)!important;margin:0 0 16px!important}
+.btn-p{display:flex;align-items:center;justify-content:center;width:100%;height:60px;border:2px solid transparent;border-radius:var(--radius-md);background:var(--amber);color:var(--outer-space);font:var(--text-button);cursor:pointer}
+.btn-p:hover{background:#e6b100}
 </style>
  <div class="sheet" id="sheet" aria-hidden="true">
   <div class="scrim" id="scrim"></div>
@@ -348,8 +352,12 @@ main{padding:0 var(--space-5) var(--space-6)}
     <li>Figures are in today's money and before tax.</li>
    </ul>
    <p class="risk">This is an estimate, not a guarantee. The value of your pension can go down as well as up.</p>
-   <a class="lk" href="https://www.gov.uk/check-state-pension" target="_blank" rel="noopener">Check your State Pension forecast</a>
-   <a class="lk" href="https://www.moneyhelper.org.uk/en/pensions-and-retirement/pension-wise" target="_blank" rel="noopener">Free guidance from Pension Wise</a>
+   <!-- Next step, in-platform only (agent rule 2). Contribution nudge [E-BEH-01, E-BEH-04, E-BEH-08] -->
+   <div class="next">
+    <h3>Paying in more could lift your score</h3>
+    <p>You can change your monthly payments at any time. For every £100 you pay, the government adds £25.</p>
+    <button class="btn-p" type="button">Go to account</button>
+   </div>
   </div>
  </div>
  <p class="sr" id="live" aria-live="polite"></p>
