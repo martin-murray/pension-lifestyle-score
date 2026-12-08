@@ -6,12 +6,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Lifestyle Score">
+<meta name="apple-mobile-web-app-title" content="Lifestyle Score v2">
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>Pension Lifestyle Score prototype</title>
+<title>Pension Lifestyle Score prototype v2</title>
 <meta name="claude:search" content="Interactive mobile prototype of a pension app Summary screen with a Pension Lifestyle Score bar split into Minimum, Moderate and Comfort bands. Sliders for retirement age, monthly contributions and pension transfer, growth chips and a State Pension switch add a second marker with the new score while today's score stays fixed. The balance header and the score bar stay pinned while the form scrolls beneath them. Shown in a phone mock-up on desktop and full screen on phones.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -75,18 +75,18 @@ button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-hi
 
 <div class="fit" id="fit"><div class="board" id="board">
 <aside class="note">
- <p class="k">PensionBee · Summary tab · working prototype</p>
+ <p class="k">PensionBee · Summary tab · working prototype v2</p>
  <h1>Pension Lifestyle Score</h1>
  <p>Sam is 58, hopes to retire at 63 and has £80,000 saved with PensionBee.</p>
  <ol>
-  <li><b>Scroll.</b> The balance stays pinned. Once you reach the controls, the score pins under it.</li>
-  <li><b>Change a control.</b> A dark marker shows the new score. Today's 24 never moves.</li>
+  <li><b>Scroll.</b> The balance shrinks to a slim bar and the score pins under it.</li>
+  <li><b>Change a control.</b> The score, the monthly income and what each change is worth update as you go. Today's 24 never moves.</li>
   <li><b>Hover or tap the ⓘ next to Minimum, Moderate or Comfort</b> to see what each lifestyle means.</li>
   <li><b>Tap “How we worked this out”</b> for the maths and assumptions.</li>
  </ol>
  <p class="s">Sample data, for illustration only. Open the link on a phone to use it full screen.</p>
  <div class="qr">
-  <div class="code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for the live prototype"><path class="qrline" stroke="#343a40" d="M0 0.5h7m2 0h4m3 0h4m1 0h1m1 0h1m2 0h7m-33 1h1m5 0h1m5 0h1m2 0h1m1 0h1m2 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m6 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h5m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h4m5 0h1m2 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m-22 1h1m1 0h5m3 0h1m1 0h3m2 0h1m2 0h1m3 0h1m1 0h5m-31 1h4m1 0h1m1 0h2m1 0h2m1 0h1m4 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-32 1h1m4 0h1m1 0h1m1 0h6m1 0h2m1 0h3m1 0h3m1 0h1m1 0h2m-32 1h2m1 0h3m6 0h2m4 0h1m2 0h1m4 0h1m1 0h3m-30 1h3m1 0h2m1 0h5m1 0h4m4 0h1m1 0h1m2 0h3m-27 1h2m3 0h1m2 0h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h1m2 0h4m-33 1h1m2 0h1m1 0h2m1 0h4m1 0h5m2 0h3m1 0h3m1 0h4m-32 1h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m3 0h1m1 0h3m1 0h2m1 0h3m-30 1h2m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h1m4 0h1m2 0h1m1 0h2m3 0h1m-30 1h2m3 0h1m3 0h3m1 0h1m1 0h3m2 0h1m2 0h2m1 0h4m-33 1h1m2 0h2m1 0h1m8 0h2m4 0h1m2 0h5m1 0h2m-31 1h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h3m2 0h1m1 0h5m1 0h6m-32 1h1m3 0h4m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2m-33 1h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h6m2 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m1 0h2m1 0h3m1 0h1m2 0h1m5 0h1m1 0h3m2 0h2m4 0h1m-32 1h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h2m2 0h1m3 0h3m1 0h2m1 0h4m-31 1h1m1 0h1m2 0h2m3 0h1m1 0h3m1 0h2m1 0h2m1 0h8m2 0h1m-25 1h1m2 0h3m2 0h2m1 0h2m1 0h3m3 0h1m1 0h1m1 0h1m-33 1h7m2 0h1m3 0h1m1 0h1m1 0h1m3 0h4m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m2 0h1m2 0h2m3 0h1m1 0h1m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m4 0h1m3 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m2 0h2m1 0h1m1 0h3m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m4 0h3m1 0h1m1 0h2m1 0h1m-30 1h1m5 0h1m2 0h2m3 0h2m2 0h1m1 0h3m2 0h2m1 0h3m-31 1h7m1 0h3m3 0h2m1 0h1m2 0h1m1 0h3m2 0h1m3 0h1"/></svg></div>
+  <div class="code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for the live prototype"><path class="qrline" stroke="#343a40" d="M0 0.5h7m4 0h1m1 0h1m2 0h4m1 0h1m1 0h1m2 0h7m-33 1h1m5 0h1m5 0h4m1 0h1m2 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m3 0h1m2 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m5 0h2m2 0h2m1 0h1m-22 1h1m1 0h5m2 0h1m2 0h4m1 0h1m2 0h1m3 0h1m1 0h5m-30 1h1m3 0h1m2 0h2m2 0h1m5 0h4m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h4m1 0h3m7 0h1m1 0h2m1 0h3m1 0h3m1 0h1m1 0h2m-32 1h1m3 0h1m2 0h4m3 0h1m3 0h1m2 0h1m4 0h1m1 0h3m-31 1h1m3 0h1m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m4 0h1m1 0h1m2 0h3m-28 1h1m2 0h1m1 0h1m3 0h5m2 0h3m1 0h2m2 0h1m2 0h4m-33 1h2m1 0h1m2 0h1m1 0h2m1 0h1m2 0h4m2 0h3m1 0h3m1 0h4m-32 1h1m3 0h1m2 0h1m1 0h1m6 0h1m2 0h1m1 0h3m1 0h2m1 0h3m-31 1h3m1 0h4m1 0h4m4 0h1m4 0h1m2 0h1m1 0h2m3 0h1m-33 1h1m1 0h2m3 0h1m1 0h3m2 0h1m1 0h1m1 0h3m2 0h1m2 0h2m1 0h4m-32 1h2m1 0h1m1 0h2m1 0h3m1 0h1m1 0h2m4 0h1m2 0h5m1 0h2m-29 1h1m1 0h1m2 0h1m1 0h1m2 0h4m2 0h1m1 0h5m1 0h6m-32 1h1m3 0h2m2 0h7m1 0h2m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2m-33 1h4m1 0h1m2 0h1m1 0h1m2 0h2m2 0h4m2 0h1m2 0h1m2 0h1m2 0h1m-33 1h1m1 0h1m3 0h1m2 0h2m4 0h1m2 0h1m1 0h3m2 0h2m4 0h1m-32 1h1m3 0h1m2 0h2m1 0h2m2 0h1m5 0h3m1 0h2m1 0h6m-33 1h1m1 0h1m2 0h2m4 0h2m1 0h4m1 0h2m1 0h8m2 0h1m-25 1h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h3m3 0h1m1 0h1m1 0h1m-33 1h7m3 0h3m2 0h1m1 0h1m3 0h4m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h1m6 0h1m3 0h1m1 0h1m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h3m2 0h2m4 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m4 0h1m1 0h1m1 0h3m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h3m1 0h1m1 0h2m1 0h1m-30 1h1m5 0h1m2 0h1m4 0h1m1 0h1m1 0h1m1 0h3m2 0h2m1 0h3m-31 1h7m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h3m2 0h1m3 0h1"/></svg></div>
   <div><p class="t">Scan me</p><p>Open the live prototype on your phone.</p></div>
  </div>
 </aside>
@@ -98,7 +98,11 @@ button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-hi
  <div class="screen" id="screen">
 <style>
 /* Hero balance + view switch: sticky, opaque, everything scrolls behind it [E-FIG-01] */
-.top{position:sticky;top:0;z-index:5;background:var(--white);padding:0 var(--space-5) 11px;text-align:center}
+.top{position:relative;background:var(--white);padding:0 var(--space-5) 11px;text-align:center}
+/* v2: slim balance bar replaces the full header once it scrolls away [E-UR-05] (PROPOSED) */
+.mini-wrap{position:sticky;top:0;z-index:6;height:0}
+.mini{position:absolute;left:0;right:0;top:0;height:48px;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--white);border-bottom:1px solid var(--mystic);opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
+.mini.on{opacity:1;visibility:visible}.mini span{font:var(--text-body-small);color:var(--pale-sky)}.mini b{font:var(--text-subhead);font-variant-numeric:tabular-nums}
 .acct{display:flex;justify-content:flex-end;align-items:center;height:48px;margin-right:-10px}
 .ib{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:var(--radius-md);cursor:pointer}
 .tv{font:var(--text-body);color:var(--pale-sky);margin:0}
@@ -112,6 +116,7 @@ button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-hi
 .segc button{flex:1;border:0;background:transparent;border-radius:var(--radius-pill);font:var(--text-button-small);font-size:15px;cursor:pointer}
 .segc button[aria-selected=true]{background:var(--white)}
 </style>
+  <div class="mini-wrap"><div class="mini" id="mini" aria-hidden="true"><span>Total value</span><b>£80,000.00</b></div></div>
   <header class="top" id="top">
    <div class="acct"><button class="ib" aria-label="Account"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6z"/></svg></button></div>
    <p class="tv">Total value</p>
@@ -153,14 +158,15 @@ main{padding:0 var(--space-5) var(--space-6)}
 <style>
 /* Pension Lifestyle Score: RLS benchmark with a fixed today marker and a what-if marker [E-BEH-06, E-MKT-01, E-BEH-07] */
 /* White layer behind the card-tinted header, so its 20px top corners stay rounded while pinned */
-.sh{position:sticky;top:var(--top-h,208px);z-index:4;background:var(--white)}
+.sh{position:sticky;top:48px;z-index:4;background:var(--white)}
 .shi{background:var(--athens-gray);border-radius:var(--radius-2xl) var(--radius-2xl) 0 0;padding:var(--space-4) var(--space-4) 10px}
 /* Pinned: soft shadow straight down, clipped so it doesn't spill left or right (PROPOSED, Martin 7 Dec) */
 .sh.stuck{box-shadow:0 4px 4px rgba(0,0,0,.2);clip-path:inset(0 0 -12px 0)}
 .sh-t{display:flex;justify-content:space-between;align-items:center;min-height:20px}
 .ta{font:var(--text-text-action);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:12px;margin:-12px;cursor:pointer}
 .scale{-webkit-tap-highlight-color:transparent}
-.bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:6px;margin-top:14px}
+.sum{margin:8px 0 0;font:var(--text-body-small);font-variant-numeric:tabular-nums}.sum b,.sum span{display:block}.sum b{font:var(--text-subhead)}
+.bands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:6px;margin-top:12px}
 .bnd{position:relative;display:flex;align-items:center;gap:5px;min-height:24px;padding:0;border:0;background:none;font:var(--text-subhead);text-align:left;white-space:nowrap;cursor:pointer}
 .bnd svg{flex:none;color:var(--nevada)}
 .bnd::before{content:"";position:absolute;inset:-10px -3px}
@@ -176,7 +182,7 @@ main{padding:0 var(--space-5) var(--space-6)}
 .mk.base::before{content:"";position:absolute;inset:-7px;border-radius:50%}
 .mk.nudge{animation:nudge .36s ease-in-out}
 @keyframes nudge{20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
-.lg{display:flex;flex-wrap:wrap;white-space:nowrap;align-items:center;gap:2px 16px;min-height:21px;margin-top:4px;font:var(--text-body-small);font-variant-numeric:tabular-nums}
+.lg{display:flex;flex-wrap:wrap;white-space:nowrap;align-items:center;gap:2px 8px;min-height:21px;margin-top:4px;font:var(--text-body-small);font-variant-numeric:tabular-nums}
 .dt{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .dt.b{background:var(--amber);border:2px solid var(--outer-space)}.dt.n{background:var(--outer-space)}
 .hint{color:var(--nevada)}
@@ -185,6 +191,7 @@ main{padding:0 var(--space-5) var(--space-6)}
    <div class="card" id="sc">
     <div class="sh" id="sh"><div class="shi">
      <div class="sh-t"><p class="eb">Pension Lifestyle Score</p><button class="ta" id="reset" style="visibility:hidden">Reset</button></div>
+     <p class="sum"><b id="sum-s">Today: 24 out of 100</b><span id="sum-m">Total retirement monthly income: £1,150</span></p>
      <div class="scale" id="scale">
      <div class="bands"><button class="bnd" data-i="0" aria-label="Minimum: what it means" aria-expanded="false" aria-controls="tip">Minimum<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.3v3.9M8 4.8v.1"/></svg></button><button class="bnd" data-i="1" aria-label="Moderate: what it means" aria-expanded="false" aria-controls="tip">Moderate<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.3v3.9M8 4.8v.1"/></svg></button><button class="bnd" data-i="2" aria-label="Comfort: what it means" aria-expanded="false" aria-controls="tip">Comfort<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.3v3.9M8 4.8v.1"/></svg></button></div>
      <div class="bar" id="bar" role="img" aria-label="Pension Lifestyle Score: 24 out of 100, Minimum range.">
@@ -193,7 +200,7 @@ main{padding:0 var(--space-5) var(--space-6)}
       <span class="mk nw" id="mk" aria-hidden="true" hidden></span>
      </div>
      </div>
-     <div class="lg" id="lg" aria-hidden="true" style="visibility:hidden"><span><i class="dt b"></i>Today <b>24</b></span><span id="lgn"></span></div>
+     <div class="lg" id="lg" aria-hidden="true" style="visibility:hidden"><span><i class="dt b"></i><b>24</b> today</span><span>→</span><span id="lgn"></span></div>
     </div></div>
 
 <style>
@@ -225,6 +232,7 @@ main{padding:0 var(--space-5) var(--space-6)}
 .sw i::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--white);transition:transform .15s}
 .sw[aria-checked=true] i{background:var(--lochmara)}.sw[aria-checked=true] i::after{transform:translateX(20px)}
 .sub{font:var(--text-body-small);color:var(--nevada);margin:6px 0 0}
+.imp{margin:6px 0 0;font:var(--text-body-small);font-variant-numeric:tabular-nums}.imp:empty{display:none}
 .msg{margin-top:28px}
 .how{margin:14px 0 0}
 .act{margin-top:20px}
@@ -232,12 +240,13 @@ main{padding:0 var(--space-5) var(--space-6)}
 .act p{font:var(--text-body);margin:0 0 16px}
 </style>
     <div class="sb">
-     <p class="intro">Your savings may not stretch far enough. See what a few changes could do to your score and lifestyle. Illustration only. Nothing here changes your account.</p>
+     <p class="intro">That's close to the Minimum lifestyle. Retiring later, paying in more or adding other pensions could raise it. Illustration only. Nothing here changes your account.</p>
 
      <!-- Retirement age: lever 1 [E-BEH-05, E-REG-04] -->
      <div class="ctl">
       <div class="row"><h3 id="l-age">Retirement age</h3><input class="val" id="v-age" inputmode="numeric" autocomplete="off" aria-label="Retirement age in years"></div>
       <div class="rw"><input class="rng" id="r-age" type="range" min="58" max="75" step="1" aria-labelledby="l-age"><span class="hdl" aria-hidden="true"></span></div>
+      <p class="imp" id="imp-age"></p>
      </div>
 
      <!-- Monthly contributions with tax relief: lever 2 [E-BEH-01, E-BEH-04] -->
@@ -245,26 +254,31 @@ main{padding:0 var(--space-5) var(--space-6)}
       <div class="row"><h3 id="l-mon">Monthly contributions</h3><input class="val" id="v-mon" inputmode="numeric" autocomplete="off" aria-label="Monthly contribution in pounds"></div>
       <div class="rw"><input class="rng" id="r-mon" type="range" min="0" max="1500" step="10" aria-labelledby="l-mon"><span class="hdl" aria-hidden="true"></span></div>
       <p class="relief" id="relief"></p>
+      <p class="imp" id="imp-monthly"></p>
      </div>
 
      <!-- Pension transfer: lever 3, other pots [E-MKT-06, E-PB-03] -->
      <div class="ctl">
       <div class="row"><h3 id="l-tr">Pension transfer</h3><input class="val" id="v-tr" inputmode="numeric" autocomplete="off" aria-label="Pension transfer value in pounds"></div>
       <div class="rw"><input class="rng" id="r-tr" type="range" min="0" max="150000" step="500" aria-labelledby="l-tr"><span class="hdl" aria-hidden="true"></span></div>
+      <p class="imp" id="imp-transfer"></p>
      </div>
 
      <!-- Investment growth: chips, act in place [E-PB-03, E-FIG-04] -->
      <div class="ctl">
       <h3 id="l-g" style="font:var(--text-heading-4);margin:0">Investment growth</h3>
+      <p class="sub" style="margin:4px 0 0">How fast your pension might grow each year, before fees and inflation. It isn't guaranteed.</p>
       <div class="chips" role="group" aria-labelledby="l-g">
        <button class="chip" data-g="0.03">Low 3%</button><button class="chip" data-g="0.05">Average 5%</button><button class="chip" data-g="0.08">High 8%</button>
       </div>
+      <p class="imp" id="imp-growth"></p>
      </div>
 
      <!-- State Pension [E-REG-05, E-REG-04] -->
      <div class="ctl">
       <div class="row"><h3 id="l-sp">Include State Pension</h3><button class="sw" id="sp" role="switch" aria-checked="true" aria-labelledby="l-sp"><i></i></button></div>
-      <p class="sub">£12,547 per year (2026/27), from age 67.</p>
+      <p class="sub">About £1,045 a month (£12,547 a year), from age 67.</p>
+      <p class="imp" id="imp-sp"></p>
      </div>
 
      <!-- Result in words + assumptions one tap away [E-REG-02] -->
@@ -372,7 +386,7 @@ main{padding:0 var(--space-5) var(--space-6)}
    <p class="kv"><span>Minimum</span><b>£13,900 a year<small>£1,158 a month</small></b></p>
    <p class="kv"><span>Moderate</span><b>£32,700 a year<small>£2,725 a month</small></b></p>
    <p class="kv"><span>Comfortable</span><b>£45,400 a year<small>£3,783 a month</small></b></p>
-   <p style="margin-top:8px">Source: Pensions UK. Each point on the score is about £575 a year of income, so 100 is about £57,500. Minimum covers scores up to 33, Moderate 34 to 66 and Comfort 67 and above.</p>
+   <p style="margin-top:8px">Source: Pensions UK. Each point on the score is about £48 a month (£575 a year), so 100 is about £4,790 a month. Minimum covers scores up to 33, Moderate 34 to 66 and Comfort 67 and above.</p>
    <h3>Assumptions</h3>
    <ul>
     <li>Your pension is worth £80,000 today and you're 58.</li>
@@ -403,11 +417,12 @@ const screen=$('screen'),top=$('top'),sh=$('sh'),sc=$('sc'),mk=$('mk'),lgn=$('lg
 // Sam's dataset (knowledge-centre/01): £80k at 58, retire 63, SP age 67, RLS 2026 one person.
 const NOW=58,POT=80000,INF=.025,FEE=.0085,END=90,SP=12547,SPAGE=67,PT=575,BASE_SCORE=24;
 const BASE={age:63,monthly:150,transfer:0,growth:.03,sp:true};
-const BASE_MSG='Your savings may not stretch far enough. See what a few changes could do to your score and lifestyle.';
+const BASE_MSG='Move the controls to see how your score and monthly income could change.';
 let st={...BASE};
 const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
 const money=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
 const r100=n=>gbp(Math.round(n/100)*100);
+const r10=n=>gbp(Math.round(n/10)*10);
 const band=s=>s<100/3?'Minimum':s<200/3?'Moderate':'Comfortable';
 
 function model(p){
@@ -446,18 +461,24 @@ function render(){
  mk.hidden=!scen; reset.style.visibility=$("lg").style.visibility=scen?"visible":"hidden";
  if(scen){
   const i=s>=200/3?2:s>=100/3?1:0;
-  mk.style.left=`clamp(18px, calc((100% - 12px) * ${s/100} + ${6*i}px), calc(100% - 18px))`;
+  const bw=$('bar').clientWidth, px=v=>{const j=v>=200/3?2:v>=100/3?1:0; return Math.min(bw-18,Math.max(18,(bw-12)*v/100+6*j))};
+  mk.style.left=px(s)+'px';
   mk.textContent=r; mk.classList.toggle('w3',r>=100);
   const ch=d>0?`▲ +${d}`:d<0?`▼ −${-d}`:'no change';
-  lgn.className=''; lgn.innerHTML=`<i class="dt n"></i>With changes <b>${r}</b> &nbsp;${ch}`;
+  lgn.className=''; lgn.innerHTML=`<i class="dt n"></i><b>${r}</b> with changes &nbsp;${ch}`;
  } else { lgn.textContent=""; }
+ const incM=r10(m.inc/12);
+ $('sum-s').textContent=scen?`With changes: ${r} out of 100`:'Today: 24 out of 100'; $('sum-m').textContent=`Total retirement monthly income: ${incM}`;
+ for(const k of ['age','monthly','transfer','growth','sp']){const el=$('imp-'+k); if(st[k]===BASE[k]){el.textContent='';continue}
+  const dk=Math.round(Math.max(0,Math.min(100,model({...BASE,[k]:st[k]}).score)))-BASE_SCORE;
+  el.textContent=dk>0?`On its own: ▲ +${dk} ${dk===1?'point':'points'}`:dk<0?`On its own: ▼ −${-dk} ${dk===-1?'point':'points'}`:'On its own: little change';}
  const yrs=`on average from ${st.age} to 90`;
  msg.textContent=!scen?BASE_MSG
-  :d>0?`With these changes your score could rise from 24 to ${r}${b==='Minimum'?', still in the Minimum range':`, into the ${b} range`}. That's about ${inc} a year in today's money, ${yrs}.`
-  :d<0?`With these changes your score could fall from 24 to ${r}. That's about ${inc} a year in today's money, ${yrs}.`
-  :`These changes make little difference. Your score stays at 24, about ${inc} a year in today's money.`;
+  :d>0?`With these changes your score could rise from 24 to ${r}${b==='Minimum'?', still in the Minimum range':`, into the ${b} range`}. That's about ${incM} a month in today's money, ${yrs}.`
+  :d<0?`With these changes your score could fall from 24 to ${r}. That's about ${incM} a month in today's money, ${yrs}.`
+  :`These changes make little difference. Your score stays at 24, about ${incM} a month in today's money.`;
  $('bar').setAttribute('aria-label',`Pension Lifestyle Score: today 24 out of 100, Minimum range.${scen?` With your changes: ${r}, ${b} range.`:''}`);
- $('sx').innerHTML=`<p class="kv"><span>Today (score 24)</span><b>about ${r100(baseInc)} a year</b></p>`+(scen?`<p class="kv"><span>With your changes (score ${r})</span><b>about ${inc} a year</b></p>`:'');
+ $('sx').innerHTML=`<p class="kv"><span>Today (score 24)</span><b>about ${r10(baseInc/12)} a month<small>${r100(baseInc)} a year</small></b></p>`+(scen?`<p class="kv"><span>With your changes (score ${r})</span><b>about ${incM} a month<small>${inc} a year</small></b></p>`:'');
  clearTimeout(liveT); liveT=setTimeout(()=>{$('live').textContent=scen?msg.textContent:''},700);
 }
 
@@ -489,11 +510,12 @@ spBtn.addEventListener('click',()=>{st.sp=!st.sp;render()});
 reset.addEventListener('click',()=>{st={...BASE};render()});
 
 // Sticky layers: the score header pins directly under the balance header
-const topRO=new ResizeObserver(()=>screen.style.setProperty('--top-h',top.offsetHeight+'px'));
-topRO.observe(top);
+const barRO=new ResizeObserver(()=>render()); barRO.observe($('bar'));
 let raf=0;
 screen.addEventListener('scroll',()=>{ if(raf) return; raf=requestAnimationFrame(()=>{raf=0;
- sh.classList.toggle('stuck',!sc.offsetParent?false:sc.getBoundingClientRect().top<top.getBoundingClientRect().bottom-.5);
+ const vr=screen.getBoundingClientRect(), kk=vr.height/screen.offsetHeight||1;
+ $('mini').classList.toggle('on',screen.scrollTop>top.offsetHeight-48);
+ sh.classList.toggle('stuck',!sc.offsetParent?false:sc.getBoundingClientRect().top<vr.top+48*kk-.5);
 });},{passive:true});
 
 
@@ -504,7 +526,7 @@ const TIPS=[
  {k:'Moderate',y:'£32,700',m:'£2,725',ic:'<path d="M12 20s-8-4.7-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.3 12 20 12 20z"/>',b:'The Moderate standard provides more financial security and flexibility than the Minimum. An annual overseas holiday and a long weekend off-peak break in the UK, one takeaway a week and eating out a couple of times a month.'},
  {k:'Comfort',y:'£45,400',m:'£3,783',ic:'<path d="M4 10.5C5 6 10 3.4 15.6 5.4zM9.8 8l3 9M6 17h13l1.5-2.5M3.5 20.5h17"/>',b:'The Comfortable standard allows more spontaneity to the Moderate lifestyle including a few long weekends away in the UK, some day trips and a higher spending allowance on eating out and social activities.'}
 ];
-const TODAY={k:'Your score today',b:'Retiring later, paying in more or adding other pensions could change it.'};
+const TODAY={k:'Your score today',b:'24 out of 100, about £1,150 a month. Retiring later, paying in more or adding other pensions could change it.'};
 const mkb=$('mkb'),rm=matchMedia('(prefers-reduced-motion:reduce)');
 const tip=$('tip'),scale=$('scale'),phone=$('phone'),bnds=[...document.querySelectorAll('.bnd')],segs=[...document.querySelectorAll('.trk i')];
 let tipI=-1,pinned=false,tipScroll=0,hoverT=0;
@@ -544,7 +566,7 @@ scale.addEventListener('click',e=>{
 $('tip-a').addEventListener('click',e=>{
  const key=e.detail===0; hideTip(false);
  const k=phone.getBoundingClientRect().width/phone.offsetWidth||1, first=document.querySelector('.ctl');
- const y=screen.scrollTop+(first.getBoundingClientRect().top-screen.getBoundingClientRect().top)/k-top.offsetHeight-sh.offsetHeight-16;
+ const y=screen.scrollTop+(first.getBoundingClientRect().top-screen.getBoundingClientRect().top)/k-48-sh.offsetHeight-16;
  screen.scrollTo({top:y,behavior:rm.matches?'auto':'smooth'});
  if(key) $('r-age').focus({preventScroll:true});
 });
