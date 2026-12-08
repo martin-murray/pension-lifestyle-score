@@ -185,7 +185,7 @@ main{padding:0 var(--space-5) var(--space-6)}
    <div class="card" id="sc">
     <div class="sh" id="sh"><div class="shi">
      <div class="sh-t"><p class="eb">Pension Lifestyle Score</p><button class="ta" id="reset" style="visibility:hidden">Reset</button></div>
-     <p class="sum"><b id="sum-s">Today: 24 out of 100</b><span id="sum-m">About £1,150 a month, in today's money</span></p>
+     <p class="sum"><b id="sum-s">Today: 24 out of 100</b><span id="sum-m">Total retirement monthly income: £1,150</span></p>
      <div class="scale" id="scale">
      <div class="bands"><button class="bnd" data-i="0" aria-label="Minimum: what it means" aria-expanded="false" aria-controls="tip">Minimum<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.3v3.9M8 4.8v.1"/></svg></button><button class="bnd" data-i="1" aria-label="Moderate: what it means" aria-expanded="false" aria-controls="tip">Moderate<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.3v3.9M8 4.8v.1"/></svg></button><button class="bnd" data-i="2" aria-label="Comfort: what it means" aria-expanded="false" aria-controls="tip">Comfort<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.3v3.9M8 4.8v.1"/></svg></button></div>
      <div class="bar" id="bar" role="img" aria-label="Pension Lifestyle Score: 24 out of 100, Minimum range.">
@@ -462,7 +462,7 @@ function render(){
   lgn.className=''; lgn.innerHTML=`<i class="dt n"></i><b>${r}</b> with changes &nbsp;${ch}`;
  } else { lgn.textContent=""; }
  const incM=r10(m.inc/12);
- $('sum-s').textContent=scen?`With changes: ${r} out of 100`:'Today: 24 out of 100'; $('sum-m').textContent=`About ${incM} a month, in today's money`;
+ $('sum-s').textContent=scen?`With changes: ${r} out of 100`:'Today: 24 out of 100'; $('sum-m').textContent=`Total retirement monthly income: ${incM}`;
  for(const k of ['age','monthly','transfer','growth','sp']){const el=$('imp-'+k); if(st[k]===BASE[k]){el.textContent='';continue}
   const dk=Math.round(Math.max(0,Math.min(100,model({...BASE,[k]:st[k]}).score)))-BASE_SCORE;
   el.textContent=dk>0?`On its own: ▲ +${dk} ${dk===1?'point':'points'}`:dk<0?`On its own: ▼ −${-dk} ${dk===-1?'point':'points'}`:'On its own: little change';}
