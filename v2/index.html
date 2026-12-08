@@ -107,8 +107,11 @@ button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-hi
 .ib{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:var(--radius-md);cursor:pointer}
 .tv{font:var(--text-body);color:var(--pale-sky);margin:0}
 .bal{font:var(--text-display);margin:0;font-variant-numeric:tabular-nums}
-.perf{font:var(--text-body);color:var(--pale-sky);margin:0 0 14px;font-variant-numeric:tabular-nums}
-.perf u{text-underline-offset:3px}
+/* Two neutral lines under the balance: growth since joining and over the past month.
+   Investment growth after fees, excluding money paid in; % = growth / money in. Ink only, no red or green [E-BEH-03] */
+.chg{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:max-content;margin:6px auto 14px;text-align:left}
+.chg p{margin:0;font:var(--text-body-small);color:var(--pale-sky);font-variant-numeric:tabular-nums}
+.chg b{font:var(--text-label);color:var(--outer-space);margin-right:6px}
 .segc{display:flex;height:42px;padding:2px;background:var(--mystic);border-radius:var(--radius-pill)}
 .segc button{flex:1;border:0;background:transparent;border-radius:var(--radius-pill);font:var(--text-button-small);font-size:15px;cursor:pointer}
 .segc button[aria-selected=true]{background:var(--white)}
@@ -118,7 +121,10 @@ button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-hi
    <div class="acct"><button class="ib" aria-label="Account"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6z"/></svg></button></div>
    <p class="tv">Total value</p>
    <p class="bal">£80,000.00</p>
-   <p class="perf"><u>Performance</u> +£16,570 (+16%)</p>
+   <div class="chg">
+    <p><b><span aria-hidden="true">▲ </span><span class="sr">Up </span>£16,570 (+26.1%)</b>since you joined</p>
+    <p><b><span aria-hidden="true">▲ </span><span class="sr">Up </span>£214 (+0.3%)</b>past month</p>
+   </div>
    <div class="segc" role="tablist" aria-label="Summary view">
     <button role="tab" id="t-tx" aria-selected="false" aria-controls="tx">Transactions</button>
     <button role="tab" id="t-ov" aria-selected="true" aria-controls="ov">Overview</button>
