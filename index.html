@@ -108,6 +108,8 @@ button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-hi
 .chg{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:max-content;margin:6px auto 14px;text-align:left}
 .chg p{margin:0;font:var(--text-body-small);color:var(--pale-sky);font-variant-numeric:tabular-nums}
 .chg b{font:var(--text-label);color:var(--outer-space);margin-right:6px}
+/* Only the arrow carries colour: up #198754 (PROPOSED, not an Atoms token), down --valencia; figures stay ink */
+.chg .up,.chg .down{margin-right:5px}.chg .up{color:#198754}.chg .down{color:var(--valencia,#d7384d)}
 .segc{display:flex;height:42px;padding:2px;background:var(--mystic);border-radius:var(--radius-pill)}
 .segc button{flex:1;border:0;background:transparent;border-radius:var(--radius-pill);font:var(--text-button-small);font-size:15px;cursor:pointer}
 .segc button[aria-selected=true]{background:var(--white)}
@@ -117,8 +119,8 @@ button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-hi
    <p class="tv">Total value</p>
    <p class="bal">£80,000.00</p>
    <div class="chg">
-    <p><b><span aria-hidden="true">▲ </span><span class="sr">Up </span>£16,570 (+26.1%)</b>since you joined</p>
-    <p><b><span aria-hidden="true">▲ </span><span class="sr">Up </span>£214 (+0.3%)</b>past month</p>
+    <p><b><span class="up" aria-hidden="true">▲</span><span class="sr">Up </span>£16,570 (+26.1%)</b>since you joined</p>
+    <p><b><span class="up" aria-hidden="true">▲</span><span class="sr">Up </span>£214 (+0.3%)</b>past month</p>
    </div>
    <div class="segc" role="tablist" aria-label="Summary view">
     <button role="tab" id="t-tx" aria-selected="false" aria-controls="tx">Transactions</button>
@@ -147,7 +149,7 @@ main{padding:0 var(--space-5) var(--space-6)}
     <p class="kv"><span>Personal contributions</span><b>£8,000.00</b></p>
     <p class="kv"><span>HMRC tax top-ups</span><b>£2,000.00</b></p>
     <p class="kv"><span>Employer contributions</span><b>£3,430.00</b></p>
-    <p class="fn">All-time total added to your pension. Includes contributions, transfers, and tax top-ups. Excludes investment growth.</p>
+    <p class="fn">All contribution totals. Excludes investment growth.</p>
    </div>
 
 <style>
