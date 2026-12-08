@@ -172,7 +172,6 @@ main{padding:0 var(--space-5) var(--space-6)}
 .mk{position:absolute;top:2px;width:36px;height:36px;margin-left:-18px;border-radius:50%;border:3px solid var(--outer-space);background:var(--amber);font:500 16px/30px var(--font-sans);text-align:center;font-variant-numeric:tabular-nums}
 .mk.nw{z-index:1;background:var(--outer-space);border-color:var(--white);color:var(--white);transition:left .15s ease-out}
 .mk.w3{font-size:13px}
-.conn{position:absolute;top:18px;height:4px;border-radius:2px;background:var(--outer-space)}
 .mk.base{cursor:pointer}
 .mk.base::before{content:"";position:absolute;inset:-7px;border-radius:50%}
 .mk.nudge{animation:nudge .36s ease-in-out}
@@ -191,7 +190,6 @@ main{padding:0 var(--space-5) var(--space-6)}
      <div class="bands"><button class="bnd" data-i="0" aria-label="Minimum: what it means" aria-expanded="false" aria-controls="tip">Minimum<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.3v3.9M8 4.8v.1"/></svg></button><button class="bnd" data-i="1" aria-label="Moderate: what it means" aria-expanded="false" aria-controls="tip">Moderate<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.3v3.9M8 4.8v.1"/></svg></button><button class="bnd" data-i="2" aria-label="Comfort: what it means" aria-expanded="false" aria-controls="tip">Comfort<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.8"/><path d="M8 7.3v3.9M8 4.8v.1"/></svg></button></div>
      <div class="bar" id="bar" role="img" aria-label="Pension Lifestyle Score: 24 out of 100, Minimum range.">
       <div class="trk"><i></i><i></i><i></i></div>
-      <i class="conn" id="conn" hidden></i>
       <span class="mk base" id="mkb" aria-hidden="true" style="left:calc((100% - 12px) * .24)">24</span>
       <span class="mk nw" id="mk" aria-hidden="true" hidden></span>
      </div>
@@ -458,11 +456,11 @@ function render(){
  if(scen){
   const i=s>=200/3?2:s>=100/3?1:0;
   const bw=$('bar').clientWidth, px=v=>{const j=v>=200/3?2:v>=100/3?1:0; return Math.min(bw-18,Math.max(18,(bw-12)*v/100+6*j))};
-  const x=px(s), x0=px(24), cn=$('conn'); mk.style.left=x+'px'; cn.hidden=false; cn.style.left=Math.min(x,x0)+'px'; cn.style.width=Math.abs(x-x0)+'px';
+  mk.style.left=px(s)+'px';
   mk.textContent=r; mk.classList.toggle('w3',r>=100);
   const ch=d>0?`▲ +${d}`:d<0?`▼ −${-d}`:'no change';
   lgn.className=''; lgn.innerHTML=`<i class="dt n"></i><b>${r}</b> with changes &nbsp;${ch}`;
- } else { lgn.textContent=""; $('conn').hidden=true; }
+ } else { lgn.textContent=""; }
  const incM=r10(m.inc/12);
  $('sum-s').textContent=scen?`With changes: ${r} out of 100`:'Today: 24 out of 100'; $('sum-m').textContent=`About ${incM} a month, in today's money`;
  for(const k of ['age','monthly','transfer','growth','sp']){const el=$('imp-'+k); if(st[k]===BASE[k]){el.textContent='';continue}
