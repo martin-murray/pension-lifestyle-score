@@ -185,7 +185,7 @@ main{padding:0 var(--space-5) var(--space-6)}
 .pin{position:absolute;left:0;width:0;height:14px}
 .pin.up{top:16px}.pin.dn{top:60px}
 .pin .dot{position:absolute;left:-7px;top:0;width:14px;height:14px;border-radius:50%;border:2px solid var(--outer-space);background:var(--amber)}
-.pin.dn .dot{background:#38a9b5}
+.pin.dn .dot{background:#38a9b5;transition:background-color .15s ease-out}
 .pin::before{content:"";position:absolute;left:-1px;width:2px;height:9px;background:var(--outer-space)}
 .pin.up::before{top:13px}.pin.dn::before{top:-8px}
 .pl{position:absolute;left:12px;top:-4px;font:500 15px/21px var(--font-sans);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -473,12 +473,15 @@ function render(){
  mk.hidden=!scen; reset.style.visibility=scen?"visible":"hidden";
  // Pins sit at score/100 of the bar width; a label that would run off the right flips to the left of its pin
  const bw=$('bar').clientWidth, px=v=>Math.min(bw-7,Math.max(7,bw*v/100));
+ // The with-changes dot takes the bar's colour at the point it marks (same stops as .trk)
+ const STOPS=[[0,[249,192,0]],[24,[249,192,0]],[43,[37,167,199]],[63,[37,167,199]],[80,[81,152,40]],[100,[81,152,40]]];
+ const barColour=v=>{for(let i=1;i<STOPS.length;i++){const [p1,c1]=STOPS[i-1],[p2,c2]=STOPS[i]; if(v<=p2){const t=p2===p1?0:(v-p1)/(p2-p1); return `rgb(${c1.map((c,j)=>Math.round(c+(c2[j]-c)*t)).join(',')})`}} return 'rgb(81,152,40)'};
  const place=(pin,v)=>{pin.style.left=px(v)+'px'; const l=pin.querySelector('.pl'); pin.classList.toggle('flip',px(v)+12+l.offsetWidth>bw)};
  place($('mkb'),baseScore);
  if(scen){
   const ch=d>0?` +${d}`:d<0?` −${-d}`:'';
   mkl.innerHTML=`<b>${r}</b> with changes${ch}`;
-  mk.hidden=false; place(mk,s);
+  mk.hidden=false; place(mk,s); mk.querySelector('.dot').style.backgroundColor=barColour(s);
  } else { mkl.textContent=""; }
  const incM=r10(m.inc/12);
  $('sum-s').innerHTML=scen?`With changes: ${r} / <small>100</small>`:'Today: 24 / <small>100</small>'; $('sum-m').textContent=`Total retirement monthly income: ${incM}`;
